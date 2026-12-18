@@ -1,57 +1,90 @@
-# File Integrity Checker
+# 🔐 File Integrity Checker
 
-A Python-based cybersecurity tool that monitors file integrity
-using SHA-256 hashing.
+A Python-based cybersecurity tool that monitors file integrity using SHA-256 cryptographic hashing.
 
-## Features
+## 📌 Project Overview
 
-- SHA-256 file hashing
-- Secure JSON baseline storage
+The File Integrity Checker detects unauthorized changes to files by calculating SHA-256 hashes and comparing them against a previously stored baseline.
+
+It helps identify modified, newly created, and deleted files.
+
+## 🚀 Features
+
+- SHA-256 cryptographic hashing
+- Baseline initialization and JSON storage
 - File modification detection
 - New file detection
 - Deleted file detection
 - Baseline update functionality
 - Linux file permission protection
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 - Python 3
-- hashlib
-- JSON
-- Linux (Kali Linux)
 - SHA-256
+- JSON
+- Linux / Kali Linux
+- Git and GitHub
 
-## Project Structure
+## 📂 Project Structure
 
-File-Integrity-checker/
+```text
+File-Integrity-Checker/
 ├── integrity.py
 ├── logs/
 ├── secure/
-└── README.md
+│   └── baseline.json
+├── README.md
+└── .gitignore
+```
 
-## Usage
+## ⚙️ Installation
 
-### Initialize baseline
+```bash
+git clone https://github.com/Ruba-Project/File-Integrity-Checker.git
+cd File-Integrity-Checker
+```
 
+## 💻 Usage
+
+Initialize baseline:
+
+```bash
 python3 integrity.py init logs
+```
 
-### Check file integrity
+Check file integrity:
 
+```bash
 python3 integrity.py check logs
+```
 
-### Update baseline
+Update baseline:
 
+```bash
 python3 integrity.py update logs/auth.log
+```
 
-## Security
+## 🔍 Detection Results
 
-The project uses SHA-256 hashing to identify
-unexpected file changes.
+| Status | Description |
+|---|---|
+| UNMODIFIED | File remains unchanged |
+| MODIFIED | File content has changed |
+| NEW FILE | A new file is detected |
+| DELETED | A previously tracked file is missing |
 
-Baseline file permissions are restricted using
-Linux chmod permissions.
+## 🔒 Security
 
-## Author
+The project uses SHA-256 hashing to detect file changes. Linux file permissions restrict ordinary local-user access to the baseline.
 
-Ruba Rajavel
-B.Tech Information Technology
+For stronger protection, production deployments should store the baseline separately or use a digitally authenticated remote baseline.
+
+## 👩‍💻 Author
+
+**Ruba Rajavel**
+
+B.Tech – Information Technology  
+Cybersecurity Enthusiast
+
+GitHub: https://github.com/Ruba-Project
